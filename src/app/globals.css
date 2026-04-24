@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #FFD700;
+  --color-gold-hover: #E6C200;
+  --color-gold-light: #FFE566;
+  --color-charcoal-deep: #0B0C10;
+  --color-charcoal-mid: #1F2833;
+  --color-charcoal-light: #2A3644;
+  --color-text-main: #C5C6C7;
+  --color-text-light: #F3F4F6;
+  --color-text-muted: #6B7280;
+  --color-danger: #EF4444;
+  --color-success: #10B981;
+}
+
+:root {
+  --background: #0B0C10; /* Charcoal deep */
+  --foreground: #C5C6C7; /* Text main */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+}
+
+/* Scrollbar for Luxury Tech */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0C10; 
+}
+::-webkit-scrollbar-thumb {
+  background: #2A3644; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFD700; 
+}
+
+/* Custom scrollbar class */
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #2A3644; border-radius: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #FFD700; }
+
+/* Pulse ring animation */
+@keyframes ping-slow {
+  75%, 100% { transform: scale(1.5); opacity: 0; }
+}
+.animate-ping-slow { animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite; }

@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  role      String   @default("AMBASSADOR") // ADMIN, EDITOR, AMBASSADOR
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tasks     Task[]
+}
+
+model Task {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  status      String   @default("TODO") // TODO, IN_PROGRESS, DONE
+  proofUrl    String?
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CampaignMetric {
+  id        String   @id @default(uuid())
+  date      DateTime @default(now())
+  followers Int      @default(0)
+  clicks    Int      @default(0)
+  signups   Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PlatformConnection {
+  id           String   @id @default(uuid())
+  platformName String // YouTube, TikTok, Discord, Telegram, Reddit, Email, WhatsApp, Meta, LinkedIn, X
+  status       String   @default("Monitoring") // Active, Monitoring, Alert
+  accountId    String? // The platform specific account ID
+  lastSyncedAt DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model AuditReport {
+  id                 String   @id @default(uuid())
+  platformId         String
+  postId             String?
+  status             String   @default("Passed") // Passed, Blocked
+  reason             String?
+  suggestedRevisions String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
